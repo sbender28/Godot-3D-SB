@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://brlu3i8tj7tf4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4xowi"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4xowi"]
+radius = 0.43359375
+height = 1.925293
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4xowi"]
+
+[sub_resource type="Skin" id="Skin_a202f"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a202f"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_noarx"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a0tk4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_noarx"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4xowi"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a202f"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.8123655, 0.22472055, -0.5381107, 0.027696308, 0.90685797, 0.42052534, 0.5824906, -0.3565239, 0.7304762, -1.9432399, 1.8333826, 3.252255)
+fov = 49.947624
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8440983, 0, 0, 0, 0.8440983, 0, 0, 0, 0.8440983, 0.88139963, 0.32486582, 2.068651)
+mesh = SubResource("BoxMesh_4xowi")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(12.589311, 0, 0, 0, 1, 0, 0, 0, 23.666883, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(0.07637286, 0, 0, 0, 0.9485255, 0, 0, 0, -0.029846212, 0, 1.9072208, 0)
+shape = SubResource("CapsuleShape3D_4xowi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+transform = Transform3D(0.10201847, 0, 0, 0, 0.8416656, 0, 0, 0, 0.061943036, 0, 1.9829481, 0)
+mesh = SubResource("CapsuleMesh_4xowi")
+skin = SubResource("Skin_a202f")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_a202f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(3.445877, 0, 0, 0, 1, 0, 0, 0, 1, -0.0348579, 0.110268235, -0.017505407)
+shape = SubResource("WorldBoundaryShape3D_noarx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(12.589311, 0, 0, 0, 1, 0, 0, 0, 23.666883, -0.008752108, -0.0041840076, -0.0066022873)
+mesh = SubResource("PlaneMesh_a0tk4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7663024, -2.26514e-09, 0.6424801, -0.33941585, 0.8490639, 0.4048301, -0.54550666, -0.5282902, 0.65063965, 13.060545, 5.0396147, 7.5623755)
+light_energy = 1.32
+
+[node name="RigidBody3D2" type="RigidBody3D" parent="."]
+transform = Transform3D(12.589311, 0, 0, 0, 1, 0, 0, 0, 23.666883, 0, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_noarx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
+transform = Transform3D(0.07637286, 0, 0, 0, 0.35304105, 0, 0, 0, -0.024940489, 0.12507738, 1.8677791, 0.13643734)
+shape = SubResource("CylinderShape3D_4xowi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D2"]
+transform = Transform3D(0.07206178, 0, 0, 0, 0.3434139, 0, 0, 0, 0.036269963, 0.12414384, 1.8582516, 0.1343756)
+mesh = SubResource("CylinderMesh_a202f")
+skeleton = NodePath("../CollisionShape3D")
